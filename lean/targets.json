@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013600-8DC0-FourWiseUnionFamilyDownwardClosure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "88de9947d5924e6be83190a0dccd720b0f3bc7039f1bc78e084dae01aad4f175",
+      "source": {
+        "revision": "36c09c61bc60194243dcef7515bababb3cb164c4",
+        "path": "README.md",
+        "sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655",
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 2, paragraph before Definition 2.2, page 2",
+        "prior_credit": "Frankl and Wang give the downward-closure reduction before Definition 2.2."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a covering four-wise union family, adjoining every subset of every member gives a downward-closed, covering four-wise union family. The degree of each point weakly increases.",
+          "title": "Downward closure preserves covering and the four-wise union property",
+          "value": "This reduction transfers degree bounds for downward-closed families to all covering four-wise union families."
+        },
+        "zh": {
+          "statement": "对覆盖全集且满足四重并集条件的集合族，加入每个成员的所有子集可得一个下闭族。所得集合族仍覆盖全集并满足四重并集条件，而且每个点的度都不会降低。",
+          "title": "下闭包保持覆盖与四重并集条件",
+          "value": "此归约把下闭族的度数上界推广到所有覆盖全集且满足四重并集条件的集合族。"
+        }
+      }
+    }
+  }
 }
