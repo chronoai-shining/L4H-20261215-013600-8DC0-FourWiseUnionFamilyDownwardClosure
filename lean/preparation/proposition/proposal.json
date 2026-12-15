@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Since for $G\\subset F\\in\\mathcal{F}$ adding $G$ to $\\mathcal{F}$ does not alter these properties we may assume that $\\mathcal{F}$ is a downset, that is, $G\\subset F\\in\\mathcal{F}$ always implies $G\\in\\mathcal{F}$.",
+      "id": "downset-reduction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ F : SubsetFamily n,\n    coversGround F → isFourWiseUnion F →\n      let G := subsetFamilyClosure F\n      F ⊆ G ∧ isDownwardClosed G ∧ coversGround G ∧ isFourWiseUnion G ∧\n        ∀ x : Fin n, vertexDegree F x ≤ vertexDegree G x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-36c09c61bc60194243dcef7515bababb3cb164c4",
+  "reading": {
+    "en": {
+      "contribution": "The finite union of power sets is formed explicitly. A choice of four subsets is lifted to four containing original members, and containment bounds each degree.",
+      "credit": "Frankl and Wang state this reduction in the elementary part of the proof.",
+      "motivation": "A bound proved under downward closure applies to the original family because the construction weakly increases every vertex degree.",
+      "statement": "For a covering four-wise union family, adjoining every subset of every member gives a downward-closed, covering four-wise union family. The degree of each point weakly increases.",
+      "title": "Downward closure preserves covering and the four-wise union property"
+    },
+    "zh": {
+      "contribution": "用各成员幂集的并定义新集合族。对任选四个子集分别取包含它们的原成员，即可继承原族的并集条件。",
+      "credit": "Peter Frankl 与 Jian Wang 在该论文的初等证明部分陈述此归约。",
+      "motivation": "下闭包使每个点的度都不会降低，因此对下闭族证明的最小度上界可用于原集合族。",
+      "statement": "对覆盖全集且满足四重并集条件的集合族，加入每个成员的所有子集可得一个下闭族。所得集合族仍覆盖全集并满足四重并集条件，而且每个点的度都不会降低。",
+      "title": "下闭包保持覆盖与四重并集条件"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-013600-8DC0-FourWiseUnionFamilyDownwardClosure",
+  "review_scope": {
+    "boundary_cases": "For a nonempty covering family on at most four points one can cover the ground with four members by repeating members. The four-wise hypothesis then fails.",
+    "correspondence": {
+      "conclusion": "The explicit closure contains the family, is downward closed, covers the ground, is four-wise union and weakly increases each point degree.",
+      "correspondence": "Keeping the original members preserves coverage and each degree lower bound. Replacing each selected subset by an original superset preserves the proper-union condition.",
+      "definitions": "The closure is the union over the power sets of the members. A family covers when every ground point is in a member. Degree counts the containing members.",
+      "hypotheses": "The original family covers the ground. The union of every four chosen members, allowing repetitions, is a proper subset.",
+      "reviewer": "site-review-9Of_ZheOXtCQWc1Im0tWbJQ6kgWUmfUj5Y137MwvjB4",
+      "scope": "Section 2, paragraph before Definition 2.2, page 2",
+      "source_statement": "For a covering four-wise union family, adjoining every subset of every member gives a downward-closed, covering four-wise union family. The degree of each point weakly increases."
+    },
+    "dependencies": "Mathlib finite power sets, unions over finite sets and cardinal monotonicity. The mathematical argument uses containment of subsets in their original members.",
+    "domains": "The ground set is Fin n, members are finite subsets and a family is a finite set of such members.",
+    "nonvacuity": "On five points the family of singleton subsets covers the ground and no union of four members covers it. Its closure also includes the empty subset.",
+    "preparer": "site-publication-36c09c61bc60194243dcef7515bababb3cb164c4",
+    "reviewer": "site-review-9Of_ZheOXtCQWc1Im0tWbJQ6kgWUmfUj5Y137MwvjB4",
+    "source_sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655",
+    "target_digest": "88de9947d5924e6be83190a0dccd720b0f3bc7039f1bc78e084dae01aad4f175"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Frankl",
+      "Jian Wang"
+    ],
+    "locator": "Section 2, paragraph before Definition 2.2, page 2",
+    "path": "README.md",
+    "prior_credit": "Frankl and Wang give the downward-closure reduction before Definition 2.2.",
+    "revision": "36c09c61bc60194243dcef7515bababb3cb164c4",
+    "sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655"
+  },
+  "source_digest": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655",
+  "sources": {
+    "README.md": {
+      "sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev SubsetFamily (n : ℕ) := Finset (Finset (Fin n))\n\ndef coversGround {n : ℕ} (F : SubsetFamily n) : Prop :=\n  ∀ x : Fin n, ∃ A ∈ F, x ∈ A\n\ndef isFourWiseUnion {n : ℕ} (F : SubsetFamily n) : Prop :=\n  ∀ A : Fin 4 → Finset (Fin n), (∀ i, A i ∈ F) →\n    Finset.univ.biUnion A ≠ Finset.univ\n\ndef isDownwardClosed {n : ℕ} (F : SubsetFamily n) : Prop :=\n  ∀ A ∈ F, ∀ B ⊆ A, B ∈ F\n\ndef vertexDegree {n : ℕ} (F : SubsetFamily n) (x : Fin n) : ℕ :=\n  (F.filter fun A => x ∈ A).card\n\ndef subsetFamilyClosure {n : ℕ} (F : SubsetFamily n) : SubsetFamily n :=\n  F.biUnion Finset.powerset\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ F : SubsetFamily n,\n    coversGround F → isFourWiseUnion F →\n      let G := subsetFamilyClosure F\n      F ⊆ G ∧ isDownwardClosed G ∧ coversGround G ∧ isFourWiseUnion G ∧\n        ∀ x : Fin n, vertexDegree F x ≤ vertexDegree G x\n",
+    "state": "preparing",
+    "target_digest": "88de9947d5924e6be83190a0dccd720b0f3bc7039f1bc78e084dae01aad4f175"
+  },
+  "target_id": "proposition"
+}

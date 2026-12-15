@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With no ground points, the empty family closes to itself. A nonempty family could supply four repeated members whose union would be the whole empty ground set.",
+      "clause": "downset-reduction",
+      "conclusion": "The construction is downward closed, contains the original family, preserves covering and the four-wise restriction, and weakly raises every point degree.",
+      "definitions": "The closure is the union of the powersets of original members. A vertex degree is the cardinality of the subfamily containing that vertex.",
+      "dependencies": "For any four closure members, select four original supersets. An alleged cover by the smaller tuple implies a cover by the original tuple. Inclusion gives degree monotonicity.",
+      "hypotheses": "The premises require covering and exclude a cover by four chosen members, allowing repetition. They agree with the context of the source reduction.",
+      "nonvacuity": "On five points the five singletons form a covering four-wise union family. Closure adds the empty set and preserves each degree of one.",
+      "quantifiers": "Every natural ground-set size and every finite subset family satisfying the covering and four-wise premises are quantified.",
+      "scope_and_credit": "The fixed paper introduces the reduction immediately before Definition two dot two. The Lean proposition states the explicit operation behind that paragraph.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b26c59ee8bf5046b22e465bd57519b1272cbfb3113ca166c83315fabc3a9158c",
+  "repository": "lean4human/L4H-20261215-013600-8DC0-FourWiseUnionFamilyDownwardClosure",
+  "reviewer_operation": "site-review-9Of_ZheOXtCQWc1Im0tWbJQ6kgWUmfUj5Y137MwvjB4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete claim and the dependencies at Section 2, paragraph before Definition 2.2, page 2 against the exact frozen proposition. The exact frozen target follows by lifting every chosen closed-family member to an original superset and by comparing the original and enlarged vertex filters.",
+  "source_digest": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655",
+  "target_id": "proposition"
+}
