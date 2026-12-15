@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "88de9947d5924e6be83190a0dccd720b0f3bc7039f1bc78e084dae01aad4f175",
-      "source": {
-        "revision": "36c09c61bc60194243dcef7515bababb3cb164c4",
-        "path": "README.md",
-        "sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655",
-        "authors": [
-          "Peter Frankl",
-          "Jian Wang"
-        ],
-        "locator": "Section 2, paragraph before Definition 2.2, page 2",
-        "prior_credit": "Frankl and Wang give the downward-closure reduction before Definition 2.2."
-      },
       "reading": {
         "en": {
           "statement": "For a covering four-wise union family, adjoining every subset of every member gives a downward-closed, covering four-wise union family. The degree of each point weakly increases.",
@@ -36,7 +23,44 @@
           "title": "下闭包保持覆盖与四重并集条件",
           "value": "此归约把下闭族的度数上界推广到所有覆盖全集且满足四重并集条件的集合族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For a nonempty covering family on at most four points one can cover the ground with four members by repeating members. The four-wise hypothesis then fails.",
+        "correspondence": {
+          "conclusion": "The explicit closure contains the family, is downward closed, covers the ground, is four-wise union and weakly increases each point degree.",
+          "correspondence": "Keeping the original members preserves coverage and each degree lower bound. Replacing each selected subset by an original superset preserves the proper-union condition.",
+          "definitions": "The closure is the union over the power sets of the members. A family covers when every ground point is in a member. Degree counts the containing members.",
+          "hypotheses": "The original family covers the ground. The union of every four chosen members, allowing repetitions, is a proper subset.",
+          "reviewer": "site-review-9Of_ZheOXtCQWc1Im0tWbJQ6kgWUmfUj5Y137MwvjB4",
+          "scope": "Section 2, paragraph before Definition 2.2, page 2",
+          "source_statement": "For a covering four-wise union family, adjoining every subset of every member gives a downward-closed, covering four-wise union family. The degree of each point weakly increases."
+        },
+        "dependencies": "Mathlib finite power sets, unions over finite sets and cardinal monotonicity. The mathematical argument uses containment of subsets in their original members.",
+        "domains": "The ground set is Fin n, members are finite subsets and a family is a finite set of such members.",
+        "evidence": {
+          "audit_sha256": "155eb99053ff9448a48c84f627fca35e9ef6f867e631204e06c6c6728235e4bf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b26c59ee8bf5046b22e465bd57519b1272cbfb3113ca166c83315fabc3a9158c"
+        },
+        "nonvacuity": "On five points the family of singleton subsets covers the ground and no union of four members covers it. Its closure also includes the empty subset.",
+        "preparer": "site-publication-36c09c61bc60194243dcef7515bababb3cb164c4",
+        "reviewer": "site-review-9Of_ZheOXtCQWc1Im0tWbJQ6kgWUmfUj5Y137MwvjB4",
+        "source_sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655",
+        "target_digest": "88de9947d5924e6be83190a0dccd720b0f3bc7039f1bc78e084dae01aad4f175"
+      },
+      "source": {
+        "authors": [
+          "Peter Frankl",
+          "Jian Wang"
+        ],
+        "locator": "Section 2, paragraph before Definition 2.2, page 2",
+        "path": "README.md",
+        "prior_credit": "Frankl and Wang give the downward-closure reduction before Definition 2.2.",
+        "revision": "36c09c61bc60194243dcef7515bababb3cb164c4",
+        "sha256": "66c365c267c14c09612f31a415ddb8bfbf87977b17c5d5121da7b9d0871f6655"
+      },
+      "state": "ready",
+      "target_digest": "88de9947d5924e6be83190a0dccd720b0f3bc7039f1bc78e084dae01aad4f175"
     }
   }
 }
